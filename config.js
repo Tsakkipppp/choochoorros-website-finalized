@@ -61,7 +61,8 @@ const SITE_CONFIG = {
       ["Total engagements (excludes followers and views)",null,null,null,816]
     ],
     // Columns: FB, IG, TT. Use null for an empty week. Totals are calculated for you.
-    weeklyPosts: [[2,18,8],[2,0,12],[0,6,10],[null,null,null],[null,null,null]],
+    // Columns: FB, IG, TT. Use null for an empty week. Totals are calculated for you.
+    weeklyPosts: [[1,5,6],[1,5,6],[1,5,6],[1,5,6],[0,4,6]],
     facts: [
       ["Posting schedule", "Monday and Tuesday at 8:00 PM, prime late-night study and snack scrolling hours, with reminder stories on order cutoff days."],
       ["Promotions per week", "2 main feed posts or reels and 3–4 story updates (5–6 touchpoints)."],
