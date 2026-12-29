@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choo-Choo-Rros | Business E-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cocoa:#3b2015;--cream:#fbf3e2;--paper:#fffdf7;--matcha:#4b7239;--gold:#d98e2b;--line:#e5d3b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--cocoa);font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Fredoka,system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,4.2rem)} h2{font-size:2.2rem} h3{font-size:1.25rem;margin-top:1.8em}
+header{position:sticky;top:0;z-index:5;background:var(--cocoa);border-bottom:6px dashed var(--gold)}
+nav{max-width:1100px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:10px}
+nav a{color:var(--cream);text-decoration:none;white-space:nowrap;padding:6px 12px;border-radius:99px;font-weight:700;font-size:.93rem}
+nav a.key{box-shadow:inset 0 0 0 2px #9bc177}
+nav a[aria-current]{background:var(--cream);color:var(--cocoa)}
+main{max-width:1000px;margin:auto;padding:36px 20px;min-height:70vh}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{margin-top:0}
+.split{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+img{max-width:100%;display:block}
+.btn{display:inline-block;background:var(--matcha);color:#fff;padding:11px 22px;border-radius:99px;text-decoration:none;font-weight:700;margin:4px 6px 4px 0}
+.big{font-size:2.3rem;margin:0}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--matcha)}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:8px;vertical-align:-3px;border:1px solid var(--cocoa)}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+figure button{all:unset;cursor:zoom-in;display:block;width:100%}
+figure button:focus-visible{outline:3px solid var(--gold)}
+figure img{height:300px;width:100%;object-fit:contain}
+figcaption{font-weight:700;text-align:center;padding-top:8px}
+.scroll{overflow-x:auto} table{width:100%;border-collapse:collapse;background:var(--paper)}
+td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+iframe{display:block;width:100%;max-width:340px;height:600px;border:0;border-radius:14px;margin-bottom:10px}
+dialog{border:0;padding:8px;border-radius:12px;max-width:95vw}
+dialog img{max-height:85vh} dialog::backdrop{background:rgba(30,15,8,.85)}
+footer{background:var(--cocoa);color:var(--cream);text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<header><nav id="nav"></nav></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<dialog id="box"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
+<script src="config.js"></script>
+<script>
+const C=SITE_CONFIG,I=C.images,$=s=>document.querySelector(s);
+const map=(a,f)=>a.map(f).join('');
+const card=(t,b)=>`<div class="box"><h3>${t}</h3>${b}</div>`;
+const fig=(src,cap)=>`<figure><button data-img="${src}" data-cap="${cap}" aria-label="Enlarge ${cap}"><img src="${src}" alt="${cap}"></button><figcaption>${cap}</figcaption></figure>`;
+const table=(head,rows)=>`<div class="scroll"><table><tr>${map(head,h=>`<th>${h}</th>`)}</tr>${map(rows,r=>`<tr>${map(r,c=>`<td>${c}</td>`)}</tr>`)}</table></div>`;
+const A=C.about,P=C.products,M=C.marketing,R=C.achievements,F=C.financials,X=C.future;
+
+const cell=v=>v??'–';
+const stats=()=>table(['Metric','FB','IG','TT','Total'],M.platformStats.map(([n,...r])=>[n,...r.map(cell)]));
+
+const weekly=()=>table(['Week','FB','IG','TT'],[...M.weeklyPosts.map((r,i)=>[i+1,...r.map(cell)]),['<b>Total</b>',...[0,1,2].map(i=>M.weeklyPosts.reduce((s,r)=>s+(r[i]??0),0))]]);
+
+const pages={
+home:['Home',()=>`<div class="split"><div><h1>${C.brand}</h1><h3>${C.subtitle}</h3><p><b>“${C.tagline}”</b><br>${C.intro}</p><a class="btn" href="#products">See our products</a></div><img src="${I.logo}" alt="${C.brand} logo"></div>`],
+about:['About & Team',()=>`<h2>About and team</h2><p>${A.ownership}</p><div class="grid">${card('Vision',A.vision)}${card('Mission',A.mission)}</div><h3>SMART objectives</h3><div class="grid">${map(A.objectives,o=>card(...o))}</div><h3>Our 8 partners</h3><div class="grid">${map(A.team,([n,id,role])=>card(role,`${n}<br><small>${id}</small>`))}</div>`],
+products:['Products',()=>`<h2>Our products</h2><div class="split"><img src="${I.product}" alt="A pack of churros with three dips" style="border-radius:18px;max-height:520px;margin:auto"><div><p>${P.description}</p><p class="big">${P.price}</p><p>${map(P.flavours,([n,c])=>`<span style="margin-right:16px;white-space:nowrap"><i class="dot" style="background:${c}"></i>${n}</span>`)}</p><p><b>Ordering:</b> ${P.ordering}<br><b>Payment:</b> ${P.payment}</p></div></div><h3>USP and FAB</h3><div class="grid">${map(P.usp,([k,t,d])=>card(k,`<b>${t}</b><br>${d}`))}</div>`],
+marketing:['Marketing',()=>`<h2>Marketing</h2>${map(M.links,([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`)}<div class="grid" style="margin-top:16px">${map(M.facts,f=>card(...f))}</div><h3>Social media results</h3>${stats()}<h3>Weekly post count</h3>${weekly()}<h3>TikTok promotional video</h3><iframe src="https://www.tiktok.com/player/v1/${M.videoId}" title="TikTok promotional video" allow="fullscreen; encrypted-media" allowfullscreen></iframe><a class="btn" href="${M.videoUrl}" target="_blank" rel="noopener">Open on TikTok</a><h3>Promotion evidence</h3><div class="grid">${fig(I.promo,'WhatsApp group promotion')}${fig(I.poster,'Open order poster')}${fig(I.profile,'TikTok profile and posts')}</div>`],
+achievements:['Achievements',()=>`<h2>Achievements</h2><div class="grid">${map(R.metrics,([t,v,n,p])=>card(t,`<p class="big">${v}</p><p>${n}</p><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><b>${p}% achieved${p>100?', target exceeded':''}</b>`))}</div><h3>Engagement</h3><p>${R.engagementNote}</p><div class="grid">${map(R.engagement,([v,l])=>`<div class="box"><p class="big">${v}</p>${l}</div>`)}</div><p>${R.breakdown}</p><h3>Evidence</h3><div class="grid">${fig(I.goecommerce,'Go-Ecommerce Sales Record')}${fig(I.sell,'Proof of Selling (COD / QR / Handover)')}${fig(I.testimony,'Customer Responses & Feedback')}</div>`],
+financials:['Financials',()=>`<h2>Financials</h2>${table(['Item','Amount','Basis'],F.summary)}<h3>Break-even point</h3><p>${F.overhead}</p>${table(['Flavour','Unit cost','Contribution per pack','Break-even servings'],F.breakEven)}`],
+future:['Problems & Future Plan',()=>`<h2>Problems and future plan</h2><div class="grid">${map(X.problems,([p,s],i)=>card('Problem '+(i+1),`<p>${p}</p><p style="color:var(--matcha)"><b>Solution:</b> ${s}</p>`))}</div><h3>Backup products</h3><div class="grid">${map(X.backups,b=>card(...b))}</div><h3>Future suggestions</h3><ul>${map(X.suggestions,s=>`<li>${s}</li>`)}</ul><h3>Conclusion</h3><p>${X.conclusion}</p><h3>Team reflection</h3><p>${X.reflection}</p>`]
+};
+const key=['products','marketing','achievements','future'];
+$('#nav').innerHTML=map(Object.entries(pages),([id,p])=>`<a href="#${id}" class="${key.includes(id)?'key':''}">${p[0]}</a>`);
+$('#foot').textContent=`${C.brand}. ${C.course}`;
+function show(){
+  const h=location.hash.slice(1),id=pages[h]?h:'home';
+  let html=pages[id][1]();
+  const next=key[key.indexOf(id)+1];
+  if(key.includes(id)&&next) html+=`<p style="text-align:right;margin-top:32px"><a class="btn" href="#${next}">Next: ${pages[next][0]}</a></p>`;
+  $('#main').innerHTML=html;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+$('#main').addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;const im=$('#box img');im.src=b.dataset.img;im.alt=b.dataset.cap;$('#box').showModal()});
+$('#box').addEventListener('click',e=>{if(e.target===$('#box'))$('#box').close()});
+</script>
+</body>
+</html>
