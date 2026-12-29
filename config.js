@@ -51,15 +51,15 @@ const SITE_CONFIG = {
     videoId: "7717217818466372872",
     // Columns: FB, IG, TT, Total. Use null where there is no per-platform figure.
     platformStats: [
-      ["Followers",3,11,247,261],
-      ["Likes",null,null,null,651],
-      ["Shares",null,null,null,103],
-      ["Comments",null,null,null,33],
-      ["Saves",null,null,null,27],
-      ["Mentions",null,null,null,2],
-      ["Views",null,null,null,"2,400"],
-      ["Total engagements (excludes followers and views)",null,null,null,816]
-    ],
+  ["Followers", 3, 11, 247, 261],
+  ["Likes", 8, 35, 608, 651],
+  ["Shares", 1, 6, 96, 103],
+  ["Comments", 0, 2, 31, 33],
+  ["Saves", 0, 3, 24, 27],
+  ["Mentions", 0, 0, 2, 2],
+  ["Views", 45, 155, "2,200", "2,400"],
+  ["Total engagements (excludes followers and views)", 9, 46, 761, 816]
+],
     // Columns: FB, IG, TT. Use null for an empty week. Totals are calculated for you.
     // Columns: FB, IG, TT. Use null for an empty week. Totals are calculated for you.
     weeklyPosts: [[1,5,6],[1,5,6],[1,5,6],[1,5,6],[0,4,6]],
