@@ -51,18 +51,17 @@ const SITE_CONFIG = {
     videoId: "7717217818466372872",
     // Columns: FB, IG, TT, Total. Use null where there is no per-platform figure.
     platformStats: [
-  ["Followers", 3, 11, 247, 261],
-  ["Likes", 8, 35, 608, 651],
-  ["Shares", 1, 6, 96, 103],
-  ["Comments", 0, 2, 31, 33],
-  ["Saves", 0, 3, 24, 27],
-  ["Mentions", 0, 0, 2, 2],
-  ["Views", 45, 155, "2,200", "2,400"],
-  ["Total engagements (excludes followers and views)", 9, 46, 761, 816]
-],
+      ["Followers",3,11,247,261],
+      ["Likes",null,null,null,651],
+      ["Shares",null,null,null,103],
+      ["Comments",null,null,null,33],
+      ["Saves",null,null,null,27],
+      ["Mentions",null,null,null,2],
+      ["Views",null,null,null,"2,400"],
+      ["Total engagements (excludes followers and views)",null,null,null,816]
+    ],
     // Columns: FB, IG, TT. Use null for an empty week. Totals are calculated for you.
-    // Columns: FB, IG, TT. Use null for an empty week. Totals are calculated for you.
-    weeklyPosts: [[1,5,6],[1,5,6],[1,5,6],[1,5,6],[0,4,6]],
+    weeklyPosts: [[2,18,8],[2,0,12],[0,6,10],[null,null,null],[null,null,null]],
     facts: [
       ["Posting schedule", "Monday and Tuesday at 8:00 PM, prime late-night study and snack scrolling hours, with reminder stories on order cutoff days."],
       ["Promotions per week", "2 main feed posts or reels and 3–4 story updates (5–6 touchpoints)."],
@@ -74,6 +73,24 @@ const SITE_CONFIG = {
       ["Gross sales", "RM448", "Target RM1,000", 44.8],
       ["Packs sold", "64", "Target 154", 41.6],
       ["Followers", "261", "Target 150. TikTok 247, Instagram 11, Facebook 3", 174]
+    ],
+    // Row: Batch, Channel, Packs, Sales (RM), Note. Totals are calculated for you.
+    batchNote: "Estimated batch split, to be checked against order records. The last row is the gap between 64 packs × RM6.50 (RM416) and RM448 recorded sales.",
+    batches: [
+      ["Cooking Test / R&D", "Internal Testing", 0, 0, "Recipe and dip trial, not sold"],
+      ["Pre-Order Batch 1", "WhatsApp / Google Form", 8, 52.0, "Initial demand testing"],
+      ["Pre-Order Batch 2", "WhatsApp / Google Form", 9, 58.5, "Late-night dorm orders"],
+      ["Pre-Order Batch 3", "WhatsApp / Google Form", 8, 52.0, "Dips packed in separate containers"],
+      ["Pre-Order Batch 4", "WhatsApp / Google Form", 9, 58.5, "Grouped delivery slots"],
+      ["Expo Batch 1", "UMS Expo Booth", 12, 78.0, "Booth opening, walk-in sales"],
+      ["Expo Batch 2", "UMS Expo Booth", 10, 65.0, "Second delivery to booth"],
+      ["Expo Batch 3", "UMS Expo Booth", 8, 52.0, "Final booth sales"],
+      ["Delivery fees and other (to confirm)", "–", 0, 32, "Difference from recorded total"]
+    ],
+    batchCards: [
+      ["Total production cycles", "7 batches (4 pre-order + 3 expo), plus 1 R&D cooking test"],
+      ["Average per selling batch", "About 9 packs across the 7 selling batches"],
+      ["Order channels", "Google Forms / WhatsApp pre-orders and walk-in expo booth (COD and DuitNow QR)"]
     ],
     engagementNote: "From the team’s Excel tracking sheet: 35 posts over 60 days.",
     engagement: [["816", "Total engagements"], ["8.933%", "Engagement rate by post (ERP)"], ["5.211%", "Daily engagement rate (DER)"], ["2,400", "Views"]],
@@ -99,5 +116,33 @@ const SITE_CONFIG = {
     suggestions: ["Introduce digital loyalty cards (“Buy 5, Free 1 dip”).", "Expand pre-orders to nearby residential colleges.", "Offer group and event bulk bundles."],
     conclusion: "Choo-Choo-Rros successfully validated a low-overhead, student-focused snack delivery model at UMS, exceeding its follower target (261 vs. 150) while generating RM448 in sales with clear contingency plans.",
     reflection: "Running Choo-Choo-Rros taught our team of eight how to balance real production, logistics, finance, and digital marketing alongside university coursework. We learned that consistent communication, timely order batching, and adapting quickly to operational hiccups matter just as much as having a good recipe."
+  },
+  // One entry per member, keyed by Matric ID (same as about.team). Add new ones here.
+  reflections: {
+    "BI25110459": [
+      "As General Manager, I started Choo-Choo-Rros by coming up with the idea together with Dani, and we presented it to the team on Google Meet. I provided a place to prepare the churros, completed my part of the BMC report, then fixed and refined the report before submission. I also made sure the marketing team stayed active. For all 4 pre-order batches, 3 expo batches and the cooking test, 7 whole days in total, I bought materials and made the dipping sauces, including most of the sauce for the expo. I helped decorate and set up our booth, handled it for several hours on expo day, and helped record our promotional videos.",
+      "I learned that leading is less about giving instructions and more about being there when work needs doing. Giving up 7 whole days to production alongside classes and assignments was tiring, and small things like running short of time or ingredients could affect everyone. Working closely with Dani in the kitchen and checking in with the marketing team showed me how much clear, early communication helps.",
+      "This course made me more confident in turning an idea into something people actually pay for. I have become more patient and more responsible for the final result, not only my own part. My biggest takeaway is that a good idea needs planning, consistency and a team that trusts each other."
+    ],
+    "BI25110450": [
+      "My journey as Operations Manager began when Nata and I came up with the Choo-Choo-Rros idea and presented it on Google Meet. I completed my part of the BMC report and fixed it before submission. I handled the Google Form orders for every batch, went to buy materials, and cooked the churros for all 4 pre-order batches, 3 expo batches and the cooking test, 7 whole days altogether. I also made some of the dipping sauce for the expo, helped design and decorate the booth, and helped make and appeared in 5 promotional videos.",
+      "The hardest part was keeping orders accurate and food fresh while still keeping up with coursework. Frying takes patience, and one missed order in a form can upset a customer. I learned to check details twice and prepare before each cooking day. Sharing the kitchen work with Nata and relying on teammates for materials and delivery made the load manageable.",
+      "I grew from simply having an idea into someone who can run the daily work behind it. I am calmer under pressure and better at organising my time. The course taught me that operations decide whether customers come back, so quality and reliability matter as much as promotion."
+    ],
+    "BI25110243": [
+      "As Logistics Executive, I created presentation slides on the BMC Operational and Value Foundation, the BMC Customer and Financial Structure, the Business Risk Analysis, and the Conclusion and Contingency Plan. I contributed to the BMC report, especially the contingency plan draft and the appendix. I helped design the expo booth, managed and tended it on expo day, and acted in 3 TikTok promotional videos.",
+      "Preparing slides and report sections taught me to explain business ideas simply and to think honestly about what could go wrong. Fitting this around lectures and deadlines was not easy, and acting on camera took some courage. Feedback from teammates helped me improve my drafts, and tending the booth together showed me how quickly we needed to support one another.",
+      "I am now more comfortable speaking to customers and trying things outside my usual role. My main takeaway is that a business needs a backup plan before problems happen, and that every small task contributes to how customers see us."
+    ],
+    "BI25110510": [
+      "As Finance & Admin Manager, I gave ideas for the BMC content, distributed tasks for the BMC presentation and submitted the presentation video. I consulted Dr. Adeline for approval of our BMC idea and for advice on improving the presentation and report, then managed the report tasks and fixed the report after consultation. I provided transport to buy the first testing materials and temporary funding for every expense. Across 7 days, I bought and delivered cooking materials for all batches and delivered food for all batches, including the first and second cooking batches during the expo. I also prepared and tended the booth, took part in 4 promotional videos and developed this business e-portfolio website.",
+      "Managing money, transport and paperwork at once was challenging, especially with classes in between. Fronting expenses taught me to keep track of every ringgit, and delivery taught me that timing affects food quality. Consulting our lecturer showed me the value of asking early, and dividing tasks clearly helped the team move together.",
+      "I have become more organised, more accountable and better at solving problems as they appear. I learned that profit depends on careful cost records, and that cash flow matters even in a small student business. Feedback is something to act on, not something to fear."
+    ],
+    "BI25110132": [
+      "As Logistics Executive, I created, decorated and designed the entire BMC structure. I also designed our booth for expo day and tended it on the day. For promotion, I acted in 6 TikTok videos and took part in 1 TikTok Live session.",
+      "I learned that design is about making information easy to understand, not only making it look nice. Balancing design work and filming with coursework meant planning my time carefully, and speaking on Live was a real test of confidence because there are no retakes. Listening to teammates' ideas helped me adjust both the BMC and booth so they reflected all of us.",
+      "This course helped me see creativity as a business skill. I am more confident presenting myself and our product, and more open to feedback. My takeaway is that clear branding and a welcoming booth can attract customers, but teamwork is what keeps everything running."
+    ]
   }
 };
