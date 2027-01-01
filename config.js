@@ -8,7 +8,7 @@ const SITE_CONFIG = {
   images: {
     logo: "logo0.png", product: "product0.jpeg", goecommerce: "goecommerce.png",
     promo: "promoEvidence.jpeg", poster: "posterPromo.jpeg", profile: "VideoReelsCover.jpeg",
-    sell: "sellEvidence.jpeg", testimony: "testimony2.jpg"
+    sell: "sellEvidence.jpeg", testimony: "testimony.jpeg"
   },
   about: {
     ownership: "Equal partnership owned and managed by 8 UMS students.",
