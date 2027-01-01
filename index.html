@@ -36,6 +36,8 @@ td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
 iframe{display:block;width:100%;max-width:340px;height:600px;border:0;border-radius:14px;margin-bottom:10px}
 dialog{border:0;padding:8px;border-radius:12px;max-width:95vw}
 dialog img{max-height:85vh} dialog::backdrop{background:rgba(30,15,8,.85)}
+select{width:100%;max-width:460px;display:block;margin:6px 0 20px;padding:11px 16px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--cocoa);font:inherit}
+select:focus-visible{outline:3px solid var(--gold)}
 footer{background:var(--cocoa);color:var(--cream);text-align:center;padding:24px}
 </style>
 </head>
@@ -58,14 +60,19 @@ const stats=()=>table(['Metric','FB','IG','TT','Total'],M.platformStats.map(([n,
 
 const weekly=()=>table(['Week','FB','IG','TT'],[...M.weeklyPosts.map((r,i)=>[i+1,...r.map(cell)]),['<b>Total</b>',...[0,1,2].map(i=>M.weeklyPosts.reduce((s,r)=>s+(r[i]??0),0))]]);
 
+const batchTable=()=>{const sum=i=>R.batches.reduce((s,r)=>s+r[i],0);return table(['Batch','Channel / Phase','Packs Sold','Sales (RM)','Key Highlight / Operational Note'],[...R.batches.map(([b,c,p,s,n])=>[b,c,p,s.toFixed(2),n]),['<b>Total</b>','',`<b>${sum(2)}</b>`,`<b>${sum(3).toFixed(2)}</b>`,'']])};
+
+const reflect=id=>{const m=A.team.find(t=>t[1]===id);return `<div class="box"><h3>${m[0]}</h3><p><b>Role:</b> ${m[2]}<br><b>Matric ID:</b> ${m[1]}</p>${map(C.reflections[id],p=>`<p>${p}</p>`)}</div>`};
+
 const pages={
 home:['Home',()=>`<div class="split"><div><h1>${C.brand}</h1><h3>${C.subtitle}</h3><p><b>“${C.tagline}”</b><br>${C.intro}</p><a class="btn" href="#products">See our products</a></div><img src="${I.logo}" alt="${C.brand} logo"></div>`],
 about:['About & Team',()=>`<h2>About and team</h2><p>${A.ownership}</p><div class="grid">${card('Vision',A.vision)}${card('Mission',A.mission)}</div><h3>SMART objectives</h3><div class="grid">${map(A.objectives,o=>card(...o))}</div><h3>Our 8 partners</h3><div class="grid">${map(A.team,([n,id,role])=>card(role,`${n}<br><small>${id}</small>`))}</div>`],
 products:['Products',()=>`<h2>Our products</h2><div class="split"><img src="${I.product}" alt="A pack of churros with three dips" style="border-radius:18px;max-height:520px;margin:auto"><div><p>${P.description}</p><p class="big">${P.price}</p><p>${map(P.flavours,([n,c])=>`<span style="margin-right:16px;white-space:nowrap"><i class="dot" style="background:${c}"></i>${n}</span>`)}</p><p><b>Ordering:</b> ${P.ordering}<br><b>Payment:</b> ${P.payment}</p></div></div><h3>USP and FAB</h3><div class="grid">${map(P.usp,([k,t,d])=>card(k,`<b>${t}</b><br>${d}`))}</div>`],
 marketing:['Marketing',()=>`<h2>Marketing</h2>${map(M.links,([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`)}<div class="grid" style="margin-top:16px">${map(M.facts,f=>card(...f))}</div><h3>Social media results</h3>${stats()}<h3>Weekly post count</h3>${weekly()}<h3>TikTok promotional video</h3><iframe src="https://www.tiktok.com/player/v1/${M.videoId}" title="TikTok promotional video" allow="fullscreen; encrypted-media" allowfullscreen></iframe><a class="btn" href="${M.videoUrl}" target="_blank" rel="noopener">Open on TikTok</a><h3>Promotion evidence</h3><div class="grid">${fig(I.promo,'WhatsApp group promotion')}${fig(I.poster,'Open order poster')}${fig(I.profile,'TikTok profile and posts')}</div>`],
-achievements:['Achievements',()=>`<h2>Achievements</h2><div class="grid">${map(R.metrics,([t,v,n,p])=>card(t,`<p class="big">${v}</p><p>${n}</p><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><b>${p}% achieved${p>100?', target exceeded':''}</b>`))}</div><h3>Engagement</h3><p>${R.engagementNote}</p><div class="grid">${map(R.engagement,([v,l])=>`<div class="box"><p class="big">${v}</p>${l}</div>`)}</div><p>${R.breakdown}</p><h3>Evidence</h3><div class="grid">${fig(I.goecommerce,'Go-Ecommerce Sales Record')}${fig(I.sell,'Proof of Selling (COD / QR / Handover)')}${fig(I.testimony,'Customer Responses & Feedback')}</div>`],
+achievements:['Achievements',()=>`<h2>Achievements</h2><div class="grid">${map(R.metrics,([t,v,n,p])=>card(t,`<p class="big">${v}</p><p>${n}</p><div class="bar"><i style="width:${Math.min(p,100)}%"></i></div><b>${p}% achieved${p>100?', target exceeded':''}</b>`))}</div><h3>Batch sales breakdown</h3>${batchTable()}<p><small>${R.batchNote}</small></p><div class="grid">${map(R.batchCards,b=>card(...b))}</div><h3>Engagement</h3><p>${R.engagementNote}</p><div class="grid">${map(R.engagement,([v,l])=>`<div class="box"><p class="big">${v}</p>${l}</div>`)}</div><p>${R.breakdown}</p><h3>Evidence</h3><div class="grid">${fig(I.goecommerce,'Go-Ecommerce Sales Record')}${fig(I.sell,'Proof of Selling (COD / QR / Handover)')}${fig(I.testimony,'Customer Responses & Feedback')}</div>`],
 financials:['Financials',()=>`<h2>Financials</h2>${table(['Item','Amount','Basis'],F.summary)}<h3>Break-even point</h3><p>${F.overhead}</p>${table(['Flavour','Unit cost','Contribution per pack','Break-even servings'],F.breakEven)}`],
-future:['Problems & Future Plan',()=>`<h2>Problems and future plan</h2><div class="grid">${map(X.problems,([p,s],i)=>card('Problem '+(i+1),`<p>${p}</p><p style="color:var(--matcha)"><b>Solution:</b> ${s}</p>`))}</div><h3>Backup products</h3><div class="grid">${map(X.backups,b=>card(...b))}</div><h3>Future suggestions</h3><ul>${map(X.suggestions,s=>`<li>${s}</li>`)}</ul><h3>Conclusion</h3><p>${X.conclusion}</p><h3>Team reflection</h3><p>${X.reflection}</p>`]
+future:['Problems & Future Plan',()=>`<h2>Problems and future plan</h2><div class="grid">${map(X.problems,([p,s],i)=>card('Problem '+(i+1),`<p>${p}</p><p style="color:var(--matcha)"><b>Solution:</b> ${s}</p>`))}</div><h3>Backup products</h3><div class="grid">${map(X.backups,b=>card(...b))}</div><h3>Future suggestions</h3><ul>${map(X.suggestions,s=>`<li>${s}</li>`)}</ul><h3>Conclusion</h3><p>${X.conclusion}</p><h3>Team reflection</h3><p>${X.reflection}</p>`],
+reflections:['Reflections',()=>{const ms=A.team.filter(t=>C.reflections[t[1]]);return `<h2>Reflections</h2><label for="member"><b>Choose a team member</b></label><select id="member">${map(ms,([n,id,role])=>`<option value="${id}">${n} (${role})</option>`)}</select><div id="reflection" aria-live="polite">${ms.length?reflect(ms[0][1]):''}</div>`}]
 };
 const key=['products','marketing','achievements','future'];
 $('#nav').innerHTML=map(Object.entries(pages),([id,p])=>`<a href="#${id}" class="${key.includes(id)?'key':''}">${p[0]}</a>`);
@@ -80,6 +87,7 @@ function show(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',show);show();
+$('#main').addEventListener('change',e=>{if(e.target.id==='member')$('#reflection').innerHTML=reflect(e.target.value)});
 $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;const im=$('#box img');im.src=b.dataset.img;im.alt=b.dataset.cap;$('#box').showModal()});
 $('#box').addEventListener('click',e=>{if(e.target===$('#box'))$('#box').close()});
 </script>
